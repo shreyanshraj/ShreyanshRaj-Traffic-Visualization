@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Visualization Dashboard</title>
+  <link rel="stylesheet" href="main.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script type="module" src="main.js"></script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY_HERE&callback=initMap"></script>
+  >
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/14.6.4/nouislider.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/14.6.4/nouislider.min.js"></script>
+</head>
+
+<body>
+  <div class="header">
+    <p id="topic">
+      Visual analytics of taxi trajectory data via topical sub-trajectories
+    </p>
+
+  </div>
+  <div class="container">
+    <div class="window color-class">
+      <div class="divh4">
+        <h3>Time/date range controller</h3>
+      </div>
+      <div class="control-panel-row-1">
+        <label for="start-date" class="date-label">Start Date:</label>
+        <input type="date" id="start-date" class="the-date" name="from-date" value="2024-02-14" max="2024-02-28"
+          min="2024-02-14" />
+        <label for="end-date" class="date-label">End Date:</label>
+        <input type="date" id="end-date" class="the-date" name="to-date" value="2024-02-14" max="2024-02-28"
+          min="2024-02-14" />
+      </div>
+      <div class="control-panel-row-2">
+        <label for="start-time" class="date-label">Start Time:</label>
+        <input type="time" id="start-time" class="the-date" name="select-time" value="00:00" step="3600"
+          placeholder="HH" />
+        <label for="end-time" class="date-label">End Time:</label>
+        <input type="time" id="end-time" class="the-date" name="select-time" value="00:00" step="10800"
+          placeholder="HH" />
+      </div>
+
+      <div class="control-panel-row-3">
+        <label for="slider" class="slider-label">Choose a value:</label>
+        <input type="range" id="slider" class="the-date" name="slider" min="0" max="2" value="0" />
+        <div id="sliderValue" class="sliderValueDiv"></div>
+      </div>
+    </div>
+    <div class="window color-class">
+      <!-- SVG for window 2 -->
+      <!-- <svg id="svg_map" viewBox="0 0 100 100"></svg> -->
+      <div class="divh4">
+        <h3>Visualization of cab trajectory</h3>
+      </div>
+      <div id="map" style="width: 100%; height: 100%"></div>
+      <!-- Map graph- SR- omkar -->
+    </div>
+    <div class="window color-class">
+      <!-- SVG for window 3 -->
+      <div class="divh4">
+        <h3>Top 10 predicted cab pickup locations</h3>
+      </div>
+      <div id="map_plot" style="width: 100%; height: 100%"></div>
+      <!-- <svg id="svg3" viewBox="0 0 100 100"></svg> -->
+      <!-- ML algo -manas -->
+    </div>
+    <div class="window color-class">
+      <!-- SVG for window 4 -->
+      <div class="divh4">
+        <h3>Bar Graph for the Top 10 Roads</h3>
+      </div>
+      <svg id="svg4"></svg>
+      <!-- topic bar view - can be taken
+        by all once map path is completed -->
+    </div>
+    <div class="window color-class">
+      <!-- SVG for window 5 -->
+      <div class="divh4">
+        <h3>Radial heat map</h3>
+      </div>
+      <svg id="svg_timerad"></svg>
+      <!-- radial -time/heat
+        graph - Aditya-Dhruv -->
+    </div>
+    <div class="window color-class">
+      <!-- SVG for window 6 -->
+      <div class="divh4">
+        <h3>Predicted top 10 locations for selected range</h3>
+      </div>
+      <div id="map_plot_algo" style="width: 100%; height: 100%"></div>
+      <!-- <svg id="svg6" viewBox="0 0 100 100"></svg> -->
+
+    </div>
+
+    <div class="window color-class list-view-div">
+      <div class="divh4">
+        <h3>List of rides within the interval</h3>
+      </div>
+      <!-- scroll-able list of top 10 pickup and drop off places - can be taken by
+        all once map path is completed -->
+    </div>
+  </div>
+</body>
+<script>
+  const timeRange = document.getElementById("time-range");
+  const startHourSpan = document.getElementById("start-hour");
+  const endHourSpan = document.getElementById("end-hour");
+
+  // Initialize the range slider
+  const slider = noUiSlider.create(timeRange, {
+    start: [0, 23], // Initial values for start and end times
+    connect: true, // Connect the handles with a line
+    range: {
+      min: 0,
+      max: 23,
+    },
+    step: 1, // Step size (1 hour)
+    format: {
+      to: (value) => parseInt(value), // Format the slider values as integers
+      from: (value) => parseInt(value),
+    },
+  });
+
+  // Update the hour display
+  slider.on("update", function (values) {
+    startHourSpan.textContent = values[0];
+    endHourSpan.textContent = values[1];
+  });
+</script>
+
+</html>

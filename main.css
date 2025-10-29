@@ -1,0 +1,200 @@
+/* Define the layout for the static 6 windows plane */
+/* Date: 14-04-2024: Changed header for color, window for display:flex --> for control panel layout, control panel and control css also added */
+p {
+  margin-top: 0px;
+  margin-bottom: 3px;
+}
+.divh4 {
+  margin: auto;
+  display: flex;
+}
+h3 {
+  margin: auto;
+  margin-bottom: 1px;
+}
+body {
+  background-color: #edf3ff;
+  color: rgba(71, 40, 54, 1);
+}
+
+#topic {
+  text-decoration: underline;
+  font-size: 1.5em;
+  word-spacing: 0.2em;
+}
+
+ul {
+  columns: 3;
+  -webkit-columns: 3;
+  -moz-columns: 3;
+  column-gap: 0em;
+}
+li {
+  list-style-type: none;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+  height: calc(100vh - 40px);
+}
+.header {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 10px;
+  /* flex-direction: column; */
+  background-color: rgb(204, 239, 234);
+  /* border-bottom: 1px solid #000; */
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  border-bottom: 5px solid rgba(71, 40, 54, 1);
+  border-right: 5px solid rgba(71, 40, 54, 1);
+  border-top: 2px solid grey;
+  border-left: 2px solid grey;
+  border-radius: 10px;
+  width: 50%;
+  margin-left: 25%;
+}
+.header h1 {
+  font-size: 24px;
+  margin: 0;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+.window {
+  /* border: 2px solid #000; */
+  box-sizing: border-box;
+  overflow: hidden;
+  padding-left: 2%;
+  padding-bottom: 2%;
+  padding-right: 2%;
+  /* display: flex;
+  justify-content: left;
+  align-items: start; */
+  border-radius: 10px;
+  border-bottom: 5px solid rgba(71, 40, 54, 1);
+  border-right: 5px solid rgba(71, 40, 54, 1);
+  border-top: 2px solid grey;
+  border-left: 2px solid grey;
+  /* border-color: grey; */
+  /* border-style: solid; */
+}
+svg {
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  /* background-color: rgb(175, 237, 170); */
+}
+.window:nth-child(2) {
+  /* Selecting the second and third windows */
+  grid-row: span 2; /* Spanning two rows */
+  /* grid-column: span 2; */
+}
+.window:nth-child(5),
+.window:nth-child(6) {
+  /* Selecting the fifth and sixth windows */
+  grid-row: span 2; /* Spanning two rows */
+}
+.window:nth-child(1),
+.window:nth-child(4),
+.window:nth-child(7) {
+  /* Selecting the first, fourth, and seventh windows */
+  grid-row: span 1; /* Spanning one row */
+}
+.color-class {
+  background-color: white;
+}
+.control-panel-row-1 {
+  margin-top: 25px;
+  /* grid-row: span 4; */
+  /* grid-column: span 1; */
+  /* background-color: lightblue; */
+  /* width: 270px; */
+  display: block;
+}
+.control-panel-row-2 {
+  margin-top: 25px;
+  display: block;
+  /* grid-row: 2; */
+  /* grid-column: span 3; */
+  /* background-color: blueviolet; */
+}
+.control-panel-row-3 {
+  margin-left: 10px;
+  margin-top: 10px;
+  /* padding: 5px; */
+  display: block;
+}
+#slider {
+  width: 300px; /* Adjust the width as needed */
+  /* padding-top: 10px; */
+}
+.sliderValueDiv {
+  width: 82%;
+  margin-left: 70px;
+  display: flex;
+  /* flex-direction: column; */
+  margin-top: 0px;
+  justify-content: space-between;
+}
+.slider-label {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-size: 14px;
+  /* padding-bottom: 10px; */
+  /* margin-bottom: 10px; */
+  border-bottom: 2px solid grey;
+}
+.date-label {
+  margin-left: 10px;
+  font-size: 14px;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  border-bottom: 2px solid grey;
+}
+.sliderValueDiv {
+  /* margin-left: 20px; */
+  font-size: 12px;
+  /* margin: 0; */
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  /* border-bottom: 2px solid grey; */
+}
+.the-date {
+  margin-left: 5px;
+  height: 25px;
+  width: 120px;
+  background-color: rgb(247, 252, 245);
+}
+.noUi-handle {
+  background-color: #ff0000; /* Red */
+}
+.noUi-connect {
+  background-color: #ff0000; /* Red */
+}
+/* .time-range {
+  background-color: rgb(247, 252, 245);
+  width: 75%;
+} */
+table {
+  width: 100%; /* Make the table fill the container */
+  border-collapse: collapse; /* Collapse borders between table cells */
+}
+
+th,
+td {
+  padding: 8px;
+  border: 1px solid #ddd; /* Add borders to table cells */
+}
+
+/* th {
+  background-color: #f2f2f2; /* Optional: Add background color to table headers */
+/* } */
+.list-view-div {
+  overflow: auto;
+}
+.list-view-div::-webkit-scrollbar {
+  width: 10px; /* Width of the scrollbar */
+}
+
+.list-view-div::-webkit-scrollbar-thumb {
+  background-color: #888; /* Color of the scrollbar thumb */
+}
